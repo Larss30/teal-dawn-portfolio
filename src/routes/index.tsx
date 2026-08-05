@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Phone, Github, MapPin, ExternalLink } from "lucide-react";
+import { Mail, Phone, Github, MapPin, ExternalLink, Quote, ImageIcon } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,41 +59,49 @@ const projects = [
     url: "https://evolve-studio.co.uk/",
     name: "Evolve Studio",
     note: "Podcast studio and marketing agency I worked for.",
+    image: null,
   },
   {
     url: "https://igniteservice.co.uk/",
     name: "Ignite Service",
     note: "WordPress build — technical side, in collaboration with Evolve Studio.",
+    image: null,
   },
   {
     url: "https://premierserviceltd.co.uk/",
     name: "Premier Service Ltd",
     note: "WordPress build — technical side, in collaboration with Evolve Studio.",
+    image: null,
   },
   {
     url: "https://www.mmslimited.co.uk/",
     name: "MMS Limited",
     note: "Squarespace site — layout and content overhaul.",
+    image: null,
   },
   {
     url: "https://birdiebreaks.com/",
     name: "Birdie Breaks",
     note: "Upcoming WordPress site with WP Travel Engine — all functionality and design implementation.",
+    image: null,
   },
   {
     url: "https://evbays.co.uk/",
     name: "EV Bays",
     note: "Evolve Studio website I currently manage.",
+    image: null,
   },
   {
     url: "https://fun-play.co.uk/",
     name: "Fun Play",
     note: "Evolve Studio website I currently manage.",
+    image: null,
   },
   {
     url: "https://sopm.co.uk/",
     name: "SOPM",
     note: "Evolve Studio website I currently manage.",
+    image: null,
   },
 ];
 
@@ -109,6 +117,23 @@ const pastWork = [
   { name: "bespokewebdesign.ca", note: "Vanilla HTML/CSS updates and SEO blog integration." },
   { name: "MPC", note: "Major website updates." },
   { name: "KMS", note: "Overall website setup — vanilla HTML, CSS and JS." },
+];
+
+const testimonials = [
+  {
+    quote:
+      "I've had the pleasure of working with Larence on several website projects over the past year and wouldn't hesitate to recommend him. Larence is a highly capable web developer who consistently delivers excellent work. His communication is outstanding, keeping you updated throughout every project and proactively identifying potential issues with practical solutions before they become problems. He's professional, reliable and always delivers what he says he will. More importantly, he takes the time to understand the objectives behind the brief rather than simply building what's been asked. Larence is an absolute pleasure to work with and I'd happily recommend him to anyone looking for a talented, dependable web developer. I'd also work with him again without hesitation.",
+    author: "Jess",
+    role: "Evolve Studio",
+    initials: "JE",
+  },
+  {
+    quote:
+      "I highly recommend Larence as an expert web developer. He's worked with me on multiple projects for my web agency and continues to deliver quality results. He's reliable, communicates well, and consistently meets deadlines. Larence is skilled in HTML, CSS, JavaScript, responsive design, and version control with Git. I trust him completely with client work and look forward to working with him long-term.",
+    author: "Charles",
+    role: "Client",
+    initials: "CH",
+  },
 ];
 
 const experience = [
@@ -174,6 +199,21 @@ function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
+function ProjectPlaceholder({ name }: { name: string }) {
+  return (
+    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-md border border-border bg-surface">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground/70">
+        <ImageIcon className="size-7" />
+        <span className="text-xs font-medium">Screenshot coming soon</span>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background/60 to-transparent" />
+      <span className="absolute left-3 top-3 rounded bg-background/80 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        {name}
+      </span>
+    </div>
+  );
+}
+
 function Portfolio() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -191,6 +231,9 @@ function Portfolio() {
             </a>
             <a href="#projects" className="transition-colors hover:text-primary">
               Projects
+            </a>
+            <a href="#reviews" className="transition-colors hover:text-primary">
+              Reviews
             </a>
             <a href="#experience" className="transition-colors hover:text-primary">
               Experience
@@ -305,8 +348,18 @@ function Portfolio() {
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-lg border border-border p-5 transition-colors hover:border-primary"
+                className="group rounded-lg border border-border p-5 transition-all hover:border-primary hover:shadow-card"
               >
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={`${p.name} website screenshot`}
+                    className="mb-4 aspect-[16/10] w-full rounded-md object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <ProjectPlaceholder name={p.name} />
+                )}
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-base font-semibold group-hover:text-primary">{p.name}</h3>
                   <ExternalLink className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
@@ -331,6 +384,33 @@ function Portfolio() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Testimonials */}
+        <section id="reviews" className="border-b border-border bg-surface py-16 sm:py-20">
+          <SectionTitle eyebrow="What clients say" title="Reviews & testimonials" />
+          <div className="grid gap-6 sm:grid-cols-2">
+            {testimonials.map((t) => (
+              <blockquote
+                key={t.author}
+                className="flex flex-col rounded-lg border border-border bg-background p-6 shadow-card transition-all hover:border-primary/40"
+              >
+                <Quote className="size-6 text-primary/60" />
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  “{t.quote}”
+                </p>
+                <footer className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                    {t.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">{t.author}</p>
+                    <p className="text-xs text-muted-foreground">{t.role}</p>
+                  </div>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </section>
 
         {/* Experience */}
